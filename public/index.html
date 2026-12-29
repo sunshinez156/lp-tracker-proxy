@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>离谱汽车轨迹服务 · 代理入口</title>
+  <style>
+    body { margin:0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#0f172a; color:#e2e8f0; }
+    .wrap { max-width:720px; margin:0 auto; padding:48px 24px; }
+    h1 { font-size:22px; margin:0 0 16px; }
+    p { line-height:1.7; color:#94a3b8; }
+    code { background:#1e293b; padding:2px 6px; border-radius:4px; color:#7dd3fc; word-break:break-all; }
+    .box { background:#1e293b; border-radius:12px; padding:20px; margin-top:20px; }
+    a { color:#38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>离谱汽车轨迹服务 · 代理入口</h1>
+    <p>本站是 <code>zfq127-lp-tracker.ms.show</code> 的透明转发代理，用于让手机 App 直连魔搭创空间（自动补齐平台要求的请求头）。</p>
+    <div class="box">
+      <p>手机 App「设置 → 动态轨迹服务配置」填写：</p>
+      <p>轨迹服务地址：<code id="base"></code><br />管理密码：与原来相同</p>
+      <p>自检：<a href="/health" id="hl">/health</a> 应返回含 <code>leapauto-tracker</code> 的 JSON。</p>
+    </div>
+  </div>
+  <script>
+    document.getElementById("base").textContent = location.origin;
+    document.getElementById("hl").textContent = location.origin + "/health";
+    document.getElementById("hl").href = "/health";
+  </script>
+</body>
+</html>
